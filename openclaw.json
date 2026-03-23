@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.13",
+    "lastTouchedAt": "2026-03-21T08:29:56.939Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-21T08:29:56.885Z",
+    "lastRunVersion": "2026.3.13",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "moonshot:default": {
+        "provider": "moonshot",
+        "mode": "api_key"
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "moonshot": {
+        "baseUrl": "https://api.moonshot.cn/v1",
+        "api": "openai-completions",
+        "models": [{"id": "kimi-k2.5", "name": "Kimi K2.5", "reasoning": false, "input": ["text", "image"], "cost": {"input": 0, "output": 0}, "contextWindow": 256000, "maxTokens": 8192}]
+      },
+      "bailian": {
+        "baseUrl": "https://coding.dashscope.aliyuncs.com/v1",
+        "apiKey": "***REDACTED***",
+        "api": "openai-completions",
+        "models": [{"id": "qwen3.5-plus", "name": "qwen3.5-plus", "reasoning": false, "input": ["text", "image"], "cost": {"input": 0, "output": 0}, "contextWindow": 1000000, "maxTokens": 65536}]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {"model": {"primary": "moonshot/kimi-k2.5"}, "workspace": "/Users/js/.openclaw/workspace", "heartbeat": {"every": "60m"}, "maxConcurrent": 4},
+    "list": [{"id": "main", "name": "AI 员工 3", "model": "moonshot/kimi-k2.5"}, {"id": "robot4", "name": "AI 员工��", "workspace": "/Users/js/.openclaw/workspace-robot4", "model": "bailian/qwen3.5-plus"}]
+  },
+  "tools": {"profile": "full"},
+  "channels": {
+    "qqbot": {"enabled": true, "accounts": {"robot4": {"enabled": true, "appId": "***REDACTED***"}}},
+    "wecom": {"enabled": true}
+  },
+  "gateway": {"port": 18789, "mode": "local", "bind": "loopback"},
+  "skills": {"entries": {"tavily": {"enabled": true}}},
+  "plugins": {"allow": ["openclaw-qqbot", "wecom-openclaw-plugin"], "entries": {"openclaw-qqbot": {"enabled": true}, "wecom-openclaw-plugin": {"enabled": true}}}
+}
